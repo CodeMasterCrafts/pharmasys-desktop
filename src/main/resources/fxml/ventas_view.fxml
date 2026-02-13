@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="15.0"
+      xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.farmacia.pharmasys_backend.controller.VentaController">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Punto de Venta"
+           style="-fx-font-size: 20; -fx-font-weight: bold;"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-background-color: #e9ecef; -fx-padding: 10; -fx-background-radius: 5;">
+    <VBox spacing="2">
+        <Label text="Nombre / Razón Social:"/>
+        <TextField fx:id="txtClienteNombre" promptText="Nombre del cliente" prefWidth="250"/>
+    </VBox>
+    <VBox spacing="2">
+        <Label text="NIT / CI:"/>
+        <TextField fx:id="txtClienteNit" promptText="NIT o CI" prefWidth="150"/>
+    </VBox>
+</HBox>
+
+    <!-- =================== BLOQUE PRODUCTO =================== -->
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+
+        <VBox spacing="2">
+            <Label text="Buscar:"/>
+            <TextField fx:id="txtBuscar" promptText="Escribe nombre..."/>
+        </VBox>
+
+        <VBox spacing="2">
+            <Label text="Seleccionar:"/>
+            <ComboBox fx:id="cbProducto"
+                      prefWidth="200"
+                      promptText="Seleccione producto"/>
+        </VBox>
+
+        <VBox spacing="2" alignment="CENTER">
+            <Label text="P. Unitario:"/>
+            <Label fx:id="lblPrecioUnitario"
+                   text="0.00 Bs"
+                   style="-fx-font-weight: bold; 
+                          -fx-text-fill: #007bff; 
+                          -fx-font-size: 14;"/>
+        </VBox>
+
+        <VBox spacing="2">
+            <Label text="Cant:"/>
+            <TextField fx:id="txtCantidad"
+                       prefWidth="60"
+                       text="1"/>
+        </VBox>
+
+        <Button text="Añadir"
+                onAction="#agregarAlCarrito"
+                style="-fx-background-color: #28a745;
+                       -fx-text-fill: white;
+                       -fx-translate-y: 10;"/>
+    </HBox>
+
+    <!-- =================== TABLA CARRITO =================== -->
+
+    <TableView fx:id="tblCarrito" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colProducto"
+                         prefWidth="250"
+                         text="Producto"/>
+            <TableColumn fx:id="colCantidad"
+                         prefWidth="100"
+                         text="Cantidad"/>
+            <TableColumn fx:id="colSubtotal"
+                         prefWidth="120"
+                         text="Subtotal (Bs)"/>
+        </columns>
+    </TableView>
+
+    <!-- =================== BLOQUE PAGO =================== -->
+
+    <VBox spacing="10" alignment="CENTER_RIGHT">
+
+        <HBox spacing="15" alignment="CENTER_RIGHT">
+
+            <VBox spacing="2">
+                <Label text="Efectivo Recibido:"/>
+                <TextField fx:id="txtEfectivo"
+                           promptText="0.00"
+                           prefWidth="100"/>
+            </VBox>
+
+            <VBox spacing="2">
+                <Label text="Cambio:"/>
+                <Label fx:id="lblCambio"
+                       text="0.00 Bs"
+                       style="-fx-font-size: 18;
+                              -fx-text-fill: #dc3545;
+                              -fx-font-weight: bold;"/>
+            </VBox>
+
+        </HBox>
+
+        <HBox alignment="CENTER_RIGHT" spacing="20">
+            <Label fx:id="lblTotal"
+                   text="Total: 0.00 Bs"
+                   style="-fx-font-size: 22;
+                          -fx-font-weight: bold;"/>
+
+            <Button text="🖨️ Imprimir Recibo" onAction="#imprimirRecibo" 
+            style="-fx-background-color: #6c757d; -fx-text-fill: white; -fx-font-size: 14;"/>
+
+            <Button text="Finalizar Venta"
+                    onAction="#finalizarVenta"
+                    style="-fx-background-color: #007bff;
+                           -fx-text-fill: white;
+                           -fx-font-size: 16;
+                           -fx-padding: 10 20;"/>
+        </HBox>
+        
+
+    </VBox>
+
+</VBox>

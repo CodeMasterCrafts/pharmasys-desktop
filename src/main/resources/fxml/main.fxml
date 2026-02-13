@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.farmacia.pharmasys_backend.controller.MainController">
+    <left>
+        <VBox spacing="10" prefWidth="200" style="-fx-background-color: #343a40;">
+            <padding><Insets top="20" right="10" bottom="20" left="10"/></padding>
+            <Label text="PHARMASYS" style="-fx-text-fill: white; -fx-font-size: 20; -fx-font-weight: bold;">
+                <VBox.margin><Insets bottom="20"/></VBox.margin>
+            </Label>
+            <Button text="📦 Productos" onAction="#mostrarProductos" prefWidth="180" style="-fx-alignment: BASELINE_LEFT;"/>
+            <Button text="📥 Entrada Lotes" onAction="#mostrarLotes" prefWidth="180" style="-fx-alignment: BASELINE_LEFT;"/>
+            <Button text="💰 Nueva Venta" onAction="#mostrarVentas" prefWidth="180" style="-fx-alignment: BASELINE_LEFT;"/>
+        </VBox>
+    </left>
+    <center>
+        <StackPane fx:id="contentArea" style="-fx-background-color: #f4f4f4;">
+            <Label text="Seleccione una opción del menú" />
+        </StackPane>
+    </center>
+</BorderPane>

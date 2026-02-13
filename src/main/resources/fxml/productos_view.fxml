@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="TOP_CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.farmacia.pharmasys_backend.controller.ProductoController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+
+    <Label text="Gestión de Inventario">
+        <font><Font name="System Bold" size="24.0" /></font>
+    </Label>
+
+    <HBox alignment="CENTER" spacing="15.0">
+        <VBox spacing="5.0">
+            <Label text="Nombre:" />
+            <TextField fx:id="txtNombre" />
+        </VBox>
+        <VBox spacing="5.0">
+            <Label text="Precio:" />
+            <TextField fx:id="txtPrecio" />
+        </VBox>
+        <Button onAction="#guardarProducto" text="Guardar" style="-fx-background-color: #28a745; -fx-text-fill: white;" />
+    </HBox>
+
+    <TableView fx:id="tblProductos" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" />
+            <TableColumn fx:id="colNombre" prefWidth="300.0" text="Nombre" />
+            <TableColumn fx:id="colPrecio" prefWidth="100.0" text="Precio" />
+        </columns>
+    </TableView>
+</VBox>

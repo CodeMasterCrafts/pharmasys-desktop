@@ -1,0 +1,15 @@
+=================================
+        PHARMASYS - FARMACIA     
+=================================
+Fecha: 13/02/2026 10:45
+Cliente: ERGUETA
+NIT/CI : 7079818019
+---------------------------------
+Producto             Cant  Subtotal
+DICLOFENACO          1     0,70     Bs
+---------------------------------
+TOTAL A PAGAR: 0,70 Bs
+Efectivo: 10 Bs
+Cambio: 9,30 Bs
+=================================
+     ¡GRACIAS POR SU COMPRA!     
